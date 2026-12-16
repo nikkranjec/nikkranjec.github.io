@@ -391,11 +391,8 @@ body::after{content:"";position:fixed;inset:0;z-index:190;pointer-events:none;ba
     align();box.querySelector('.pvb-prev').disabled=n===0;box.querySelector('.pvb-next').disabled=n===cur.i.length-1;
     [].forEach.call(box.querySelectorAll('.pvb-list button'),function(b,i){if(i===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
   }
-  /* the list, the link and the buttons end on the same line as the picture beside them */
-  function align(){if(!box||box.hidden)return;var side=box.querySelector('.pvb-side'),m=box.querySelector('.pvb-m>*');
-    if(!m||innerWidth<=820){side.style.paddingBottom='';return}
-    var gap=box.getBoundingClientRect().bottom-parseFloat(getComputedStyle(box).paddingBottom)-m.getBoundingClientRect().bottom;
-    side.style.paddingBottom=Math.max(0,Math.round(gap))+'px'}
+  /* the list, the link and the buttons stay in the bottom corner, whatever the shape of the picture */
+  function align(){}
   addEventListener('resize',align);
   function open(key,from,start){var g=GAL[key];if(!g)return;if(!box)make();cur=g;back=from;
     box.querySelector('#pvb-t').textContent=g.t;box.querySelector('.pvb-d').textContent=g.d||'';
