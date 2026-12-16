@@ -540,7 +540,7 @@ body.editing .vid,body.editing .work,body.editing .g{pointer-events:auto}
     spoti:{t:'Music videos',d:'Music videos for Masayah, Ari and Liza.',r:'VFX and practical effects, director of photography, graphic design',i:[{k:'yt',s:'OeFtOAW0uQc',c:'Ne vračaj se'},{k:'yt',s:'YCu5dyP4giw',c:'Zavedno'},{k:'yt',s:'V5q15z02KoE',c:'Cigaret'},{k:'yt',s:'7HcLtOZbXtg',c:'Ne fina tišina'}]},
     paintcam:{t:'PaintCam',d:'Campaign for a security camera that marks an intruder with paintballs. It raised more than $150,000 on Kickstarter and Indiegogo.',r:'Branding and strategy, practical effects, camera assistant, 3D animation, VFX, social media content, project management',i:[{k:'mp4',w:1,s:'../assets/vid/paintcam.mp4',p:'../assets/vid/paintcam.webp',c:'PaintCam, 3D animation, 2024'},{k:'yt',s:'0thc4ADhZgQ',c:'Main ad'}]},
     lips:{t:'Love In Plane Sight',d:'A short film that won the first TikTok Short Film competition, in partnership with the Cannes Film Festival, out of 70,000 films.',r:'Filming and editing, screenplay',i:[{k:'tt',s:'7083941855309745414',u:'https://www.tiktok.com/@rimanic/video/7083941855309745414',c:'Film'},{k:'yt',s:'4BETHBF-IWw',c:'Cannes vlog'}]},
-    tivoli:{t:'Gathering in Tivoli Park',d:'Videos I make just for myself.',r:'',i:[{k:'mp4',s:'../assets/vid/pot.mp4',p:'../assets/vid/pot.webp',c:'Invitation to the Gathering in Tivoli Park, 2026'},{k:'ig',s:'DY2MpmmIoIx',c:'Moments from the Gathering'},{k:'ig',s:'DY9ezRJI78s',c:'Photos from disposable cameras',ar:'3/2'}]}
+    tivoli:{t:'Gathering in Tivoli Park',d:'Videos I make just for myself.',r:'',i:[{k:'mp4',s:'../assets/vid/pot.mp4',p:'../assets/vid/pot.webp',u:'https://www.instagram.com/p/DYrnGC4IQ2B/',c:'Invitation to the Gathering in Tivoli Park, 2026'},{k:'ig',s:'DY2MpmmIoIx',c:'Moments from the Gathering'},{k:'ig',s:'DY9ezRJI78s',c:'Photos from disposable cameras',ar:'3/2'}]}
   };
   var box=null,cur=null,ix=0,back=null;
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -580,11 +580,8 @@ body.editing .vid,body.editing .work,body.editing .g{pointer-events:auto}
     align();box.querySelector('.pvb-prev').disabled=n===0;box.querySelector('.pvb-next').disabled=n===cur.i.length-1;
     [].forEach.call(box.querySelectorAll('.pvb-list button'),function(b,i){if(i===n)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
   }
-  /* the list, the link and the buttons end on the same line as the picture beside them */
-  function align(){if(!box||box.hidden)return;var side=box.querySelector('.pvb-side'),m=box.querySelector('.pvb-m>*');
-    if(!m||innerWidth<=820){side.style.paddingBottom='';return}
-    var gap=box.getBoundingClientRect().bottom-parseFloat(getComputedStyle(box).paddingBottom)-m.getBoundingClientRect().bottom;
-    side.style.paddingBottom=Math.max(0,Math.round(gap))+'px'}
+  /* the list, the link and the buttons stay in the bottom corner, whatever the shape of the picture */
+  function align(){}
   addEventListener('resize',align);
   function open(key,from,start){var g=GAL[key];if(!g)return;if(!box)make();cur=g;back=from;
     box.querySelector('#pvb-t').textContent=g.t;box.querySelector('.pvb-d').textContent=g.d||'';
