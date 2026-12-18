@@ -234,6 +234,10 @@ body{overflow-x:clip}
   .pvb-list{margin-top:.6rem}
   .pvb-nav{padding-bottom:1rem}
 }
+/* TikTok: the window shows only the clip, the embed's header, counters and white footer stay outside it */
+.pvb-m .ttc{--vh:calc(100svh - 3rem);position:relative;overflow:hidden;height:min(var(--vh),calc(100cqw * 562 / 316));aspect-ratio:316/562;background:#000}
+.pvb-m .ttc iframe{position:absolute;top:0;left:0;width:340px;height:740px;transform-origin:0 0;border:0}
+@media (max-width:820px){.pvb-m .ttc{--vh:62svh}}
 #pvbox{--ink:#f3ede6;--quiet:#a39790;--rule:#3a312b;--warm:#e9a07f}
 @media (prefers-reduced-motion:reduce){.pv{transition:none}.pv:hover{translate:none}}
 
@@ -569,11 +573,14 @@ body.editing .vid,body.editing .work,body.editing .g{pointer-events:auto}
     box.addEventListener('touchcancel',function(){sx=null},{passive:true});
     box.addEventListener('touchend',function(e){if(sx==null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>60)go(ix+(d<0?1:-1))},{passive:true});
   }
+  /* TikTok's player is a fixed 340 by 740 frame; only its picture (x 12, y 8, 316 by 562) is shown, scaled to the window */
+  var TTX=12,TTY=8,TTH=562;
   function go(n){if(!cur||n<0||n>=cur.i.length)return;ix=n;var it=cur.i[n],m=box.querySelector('.pvb-m');m.innerHTML='';
     if(it.k==='img'){var im=el('img');im.onload=align;im.src=it.s;im.alt=it.a||it.c;m.appendChild(im)}
     else if(it.k==='mp4'){var vd=el('video','mp4'+(it.w?' w':''));vd.src=it.s;vd.poster=it.p||'';vd.controls=true;vd.autoplay=true;vd.playsInline=true;vd.setAttribute('aria-label',it.c);vd.onloadedmetadata=align;m.appendChild(vd)}
     else{var f=el('iframe',it.k);f.onload=align;f.src=src(it);f.title=it.c;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.loading='lazy';
-      if(it.k==='ig'){f.setAttribute('scrolling','no');var w=el('div','igc');if(it.ar){var q=String(it.ar).split('/'),r=q.length>1?q[0]/q[1]:+q[0];w.style.setProperty('--a',r);w.style.setProperty('--c',Math.min(1.91,Math.max(.8,r)))}w.appendChild(f);m.appendChild(w)}else m.appendChild(f)}
+      if(it.k==='tt'){f.setAttribute('scrolling','no');var t=el('div','ttc');t.appendChild(f);m.appendChild(t);var fit=function(){var s=t.clientHeight/TTH;f.style.transform='scale('+s+') translate('+(-TTX)+'px,'+(-TTY)+'px)'};fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(t)}
+      else if(it.k==='ig'){f.setAttribute('scrolling','no');var w=el('div','igc');if(it.ar){var q=String(it.ar).split('/'),r=q.length>1?q[0]/q[1]:+q[0];w.style.setProperty('--a',r);w.style.setProperty('--c',Math.min(1.91,Math.max(.8,r)))}w.appendChild(f);m.appendChild(w)}else m.appendChild(f)}
     box.querySelector('.pvb-c').textContent=pad(n+1)+' / '+pad(cur.i.length);
     var l=box.querySelector('.pvb-l');l.innerHTML='';var kk=(it.k==='img'||it.k==='mp4')?(/instagram/.test(it.u||'')?'ig':/youtu/.test(it.u||'')?'yt':/tiktok/.test(it.u||'')?'tt':''):it.k;if(kk){var a=el('a','ext','Odpri na '+NAME[kk]);a.href=url(it);a.target='_blank';a.rel='noopener';l.appendChild(a)}
     align();box.querySelector('.pvb-prev').disabled=n===0;box.querySelector('.pvb-next').disabled=n===cur.i.length-1;
